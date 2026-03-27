@@ -1,0 +1,102 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0a1628;
+  --text: #e8e8f0;
+  --muted: #6b6b80;
+  --accent: #7c6af7;
+  --panel: #111118;
+  --panel-2: #0a0a0f;
+  --border: #1e1e2e;
+  --nav-bg: rgba(10, 22, 40, 0.9);
+  --tag-bg: rgba(124, 106, 247, 0.1);
+  --tag-border: rgba(124, 106, 247, 0.25);
+  --hero-glow-1: rgba(124, 106, 247, 0.14);
+  --hero-glow-2: rgba(22, 80, 180, 0.12);
+}
+
+html[data-theme='light'] {
+  --bg: #f4f7ff;
+  --text: #11142a;
+  --muted: #4b5670;
+  --accent: #5a4df5;
+  --panel: #ffffff;
+  --panel-2: #eef2ff;
+  --border: #d9e1f5;
+  --nav-bg: rgba(244, 247, 255, 0.88);
+  --tag-bg: rgba(90, 77, 245, 0.12);
+  --tag-border: rgba(90, 77, 245, 0.24);
+  --hero-glow-1: rgba(90, 77, 245, 0.2);
+  --hero-glow-2: rgba(69, 129, 230, 0.18);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.theme-background {
+  position: fixed;
+  inset: -20%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.theme-background::before,
+.theme-background::after {
+  content: '';
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  border-radius: 9999px;
+  filter: blur(35px);
+  opacity: 0.75;
+  background: radial-gradient(circle, var(--hero-glow-1) 0%, transparent 70%);
+  animation: drift 18s ease-in-out infinite;
+}
+
+.theme-background::before {
+  top: -10%;
+  left: -8%;
+}
+
+.theme-background::after {
+  bottom: -18%;
+  right: -12%;
+  background: radial-gradient(circle, var(--hero-glow-2) 0%, transparent 72%);
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -5%, 0) scale(1.08);
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  .theme-background::before,
+  .theme-background::after {
+    width: 85vw;
+    height: 85vw;
+  }
+}
