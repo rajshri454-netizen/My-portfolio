@@ -17,6 +17,31 @@
   --tag-border: rgba(124, 106, 247, 0.25);
   --hero-glow-1: rgba(124, 106, 247, 0.14);
   --hero-glow-2: rgba(22, 80, 180, 0.12);
+  --gradient-duration: 30s;
+  --gradient-size: 240% 240%;
+  --drift-duration-1: 20s;
+  --drift-duration-2: 24s;
+}
+
+html[data-motion='subtle'] {
+  --gradient-duration: 38s;
+  --gradient-size: 220% 220%;
+  --drift-duration-1: 26s;
+  --drift-duration-2: 30s;
+}
+
+html[data-motion='medium'] {
+  --gradient-duration: 30s;
+  --gradient-size: 240% 240%;
+  --drift-duration-1: 20s;
+  --drift-duration-2: 24s;
+}
+
+html[data-motion='high'] {
+  --gradient-duration: 22s;
+  --gradient-size: 290% 290%;
+  --drift-duration-1: 14s;
+  --drift-duration-2: 18s;
 }
 
 html[data-theme='light'] {
@@ -41,8 +66,23 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+body.cursor-enabled,
+body.cursor-enabled a,
+body.cursor-enabled button {
+  cursor: none;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 92px;
+}
+
+.depth-layer {
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .theme-background {
@@ -51,6 +91,9 @@ html {
   overflow: hidden;
   pointer-events: none;
   z-index: -1;
+  background: linear-gradient(125deg, rgba(124, 106, 247, 0.2), rgba(22, 80, 180, 0.18), rgba(59, 199, 255, 0.14), rgba(124, 106, 247, 0.2));
+  background-size: var(--gradient-size);
+  animation: cinematicGradient var(--gradient-duration) ease-in-out infinite;
 }
 
 .theme-background::before,
@@ -63,7 +106,7 @@ html {
   filter: blur(35px);
   opacity: 0.75;
   background: radial-gradient(circle, var(--hero-glow-1) 0%, transparent 70%);
-  animation: drift 18s ease-in-out infinite;
+  animation: drift var(--drift-duration-1) ease-in-out infinite;
 }
 
 .theme-background::before {
@@ -75,7 +118,7 @@ html {
   bottom: -18%;
   right: -12%;
   background: radial-gradient(circle, var(--hero-glow-2) 0%, transparent 72%);
-  animation-duration: 22s;
+  animation-duration: var(--drift-duration-2);
   animation-direction: reverse;
 }
 
@@ -89,9 +132,35 @@ html {
   }
 }
 
+@keyframes cinematicGradient {
+  0% {
+    background-position: 0% 40%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+  100% {
+    background-position: 0% 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-background,
+  .theme-background::before,
+  .theme-background::after {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 768px) {
   body {
     font-size: 14px;
+  }
+
+  body,
+  a,
+  button {
+    cursor: auto !important;
   }
 
   .theme-background::before,

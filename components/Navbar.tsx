@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { cycleMotionMode, useMotionMode } from '@/components/MotionModeProvider'
 
 export default function Navbar() {
   const links = ['About', 'Skills', 'Experience', 'Projects', 'Contact']
@@ -17,6 +18,7 @@ export default function Navbar() {
 
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
   })
+  const { mode, setMode } = useMotionMode()
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -25,6 +27,10 @@ export default function Navbar() {
 
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'))
+  }
+
+  const toggleMotion = () => {
+    setMode(cycleMotionMode(mode))
   }
 
   return (
@@ -60,8 +66,27 @@ export default function Navbar() {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <button
+            onClick={toggleMotion}
+            aria-label="Toggle motion intensity"
+            suppressHydrationWarning
+            style={{
+              border: '1px solid var(--border)',
+              background: 'var(--panel)',
+              color: 'var(--text)',
+              borderRadius: '9999px',
+              padding: '0.4rem 0.75rem',
+              cursor: 'pointer',
+              fontFamily: 'monospace',
+              fontSize: '0.75rem',
+            }}
+          >
+            {mode.toUpperCase()}
+          </button>
+
+          <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
+            suppressHydrationWarning
             style={{
               border: '1px solid var(--border)',
               background: 'var(--panel)',
